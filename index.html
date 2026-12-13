@@ -308,11 +308,11 @@ function setup(){
   const df=M.default||{k:0.3,model:'response'};
   $('model').value=df.model;$('kk').value=String(Math.round(df.k*100));$("kappa").value=(+M.kappa).toFixed(5);
 }
-Promise.all(['candidates','inventory','models','summary','dashboard'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n+'.json');return r.json();})))
+Promise.all(['candidates','inventory','models','summary','dashboard'].map(n=>fetch('data/'+n+'.json').then(r=>r.status===404?fetch(n+'.json'):r).then(r=>{if(!r.ok)throw new Error(n+'.json');return r.json();})))
  .then(([c,i,m,s,d])=>{C=c;I=i;M=m;S=s;D=d;
    $('src').textContent=`Tab dữ liệu nền: số liệu chụp từ dashboard Đồ án (bản 06/12/2026). Phân bổ: ${fmt(C.rows.length,0)} phương án của ${fmt(new Set(C.rows.map(r=>r.sku)).size,0)} sản phẩm xuất từ BigQuery (notebook Thực tập, phần 8). Mô hình: Criteo Uplift, ${fmt(M.sample_rows,0)} dòng × ${(M.seeds||[]).length} lần chạy. Mọi số liệu lợi nhuận là ước lượng theo giả định.`;
    setup();overview();lift();depth();cost();quality();models();summary();run();})
- .catch(e=>{$('src').textContent='Không đọc được thư mục data/: '+e.message;});
+  .catch(e=>{$('src').textContent='Không đọc được dữ liệu: '+e.message;});
 $('run').onclick=()=>{run();tab(6);};
 $('q').oninput=draw;$('csv').onclick=csv;
 let start=0;try{start=+(localStorage.getItem('dss-tab')||0)}catch(e){}
