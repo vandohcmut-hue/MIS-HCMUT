@@ -1,0 +1,63 @@
+{
+  "source": "Số liệu chụp từ dashboard Đồ án (Looker Studio, bản xuất 06/12/2026), người bán mục tiêu (Siêu nhỏ, Nhỏ–vừa). Bản đầy đủ: xuất các bảng dash_* từ BigQuery ra JSON.",
+  "overview": {
+    "kpi": [["Doanh thu","2,7 triệu USD"],["% có quảng cáo","18,1%"],["% có khuyến mãi","43,0%"],["Chi phí KM người bán","18,9 nghìn USD"],["Số SKU bán","42,7 nghìn"],["Số SKU chạy KM","18,5 nghìn"],["Số SKU chạy QC","8,3 nghìn"],["Doanh thu / SKU","62,9 USD"]],
+    "promo_cols": ["1. Không KM","2. Chỉ giảm giá sản phẩm","3. Chỉ voucher","4. Giảm giá + voucher","Trung bình"],
+    "cross": [
+      ["1. Không chạy QC",42.5,49,8.1,9.2,59.8],
+      ["2. Chỉ QC Khám phá",23.6,71.8,5.1,5.1,69.1],
+      ["3. Chỉ QC Tìm kiếm",17,17.1,5,4.7,20.8],
+      ["4. QC Khám phá + Tìm kiếm",13.3,31.4,3.9,7.5,32],
+      ["5. Thiếu dữ liệu QC",7.2,7.5,3.6,3.4,8.1],
+      ["Trung bình",41.2,62,8.1,10.1,62.9]
+    ],
+    "campaigns": [["A. Cá nhân hoá",1108.47],["B. Đại trà – đợt ngắn",243.44],["C. Đại trà – đợt dài",13.36]],
+    "skus": [
+      ["951590","GROCERY",7648,12385.27,7.35],["1127831","PRODUCE",7536,16785.99,0],["916122","MEAT",6985,28951.93,0],
+      ["1044078","MEAT",6040,18896.43,0],["844179","MEAT",5435,20154.77,0],["1065593","GROCERY",4949,5032.17,8.2],
+      ["833715","GROCERY",4793,717.29,0],["986912","DELI",3864,11069.82,0],["962229","GROCERY",3718,5340.82,0],
+      ["907014","GROCERY",3210,1095.53,0],["862139","GROCERY",3054,1884.27,0.5],["1062966","MEAT-PCKGD",2614,2840.75,1]
+    ],
+    "sku_total": 42743,
+    "br03": [["1108405",47,0,6],["1049762",43,0,4],["7166503",40,0,7],["9885341",38,0,4],["8293267",35,0,9],["1036384",35,0,6],["1025046",33,0,4],["970806",33,0,5],["10204499",32,0,8]],
+    "br03_total": 378
+  },
+  "lift": {
+    "kpi": [["Doanh thu chênh so với nền","246,3 nghìn USD"],["Số SKU đo được","7,2 nghìn"],["% lượng bán chênh so với nền","70,7%"]],
+    "depths": ["Không giảm (<5%)","5–10%","10–20%","20–30%","≥30%"],
+    "heat": [
+      ["1. Không chạy QC",null,28,38,39,70],
+      ["2. Chỉ QC Khám phá",30,81,123,178,278],
+      ["3. Chỉ QC Tìm kiếm",7,70,50,57,166],
+      ["4. QC Khám phá + Tìm kiếm",91,90,146,166,363]
+    ]
+  },
+  "depth": [
+    ["Không giảm (<5%)",16,5084,112,45.55],["5–10%",34,17343,8032,2.16],["10–20%",46,60556,46193,1.31],["20–30%",59,56130,70034,0.8],["≥30%",134,107210,189831,0.56]
+  ],
+  "cost": {
+    "kpi": [["Chi phí KM sàn chịu","479.296 USD"],["Chi phí KM người bán chịu","18.867 USD"],["Tổng chi phí KM","498.163 USD"]],
+    "share": [96.2,3.8],
+    "industry": [["MEAT",174319.94],["GROCERY",152679.95],["MEAT-PCKGD",46705.65],["DRUG GM",43335.42],["DELI",16138.72],["PRODUCE",14322.2],["NUTRITION",10834.27]],
+    "industry_total": 36,
+    "campaign": [["Không thuộc chiến dịch",497376.28],["A. Cá nhân hoá",630.55],["B. Đại trà – đợt ngắn",146.53],["C. Đại trà – đợt dài",9.77]],
+    "scope_note": "Trang này tính 498.163 USD cho nhóm người bán mục tiêu; kiểm tra #17 tính 1.448.522 USD trên toàn kho."
+  },
+  "quality": {
+    "summary": [
+      ["Đối soát nguồn và kho","Đạt","18/18 kiểm tra đạt · lần nạp gốc 27/11/2026"],
+      ["Độ phủ mức nền","Cần thận trọng","76,55% so với ngưỡng 80%"],
+      ["Dữ liệu chi phí theo SKU-tuần","Đạt đối soát cấu trúc","100.917/100.917 dòng đủ chi phí · 0 khoá lệch hoặc trùng"],
+      ["Lợi nhuận đóng góp","Mô phỏng","100.917/100.917 dòng dùng chi phí mô phỏng"],
+      ["Lịch và tồn kho Flash Sale","Mô phỏng","Suất, ngày chạy và tồn kho là giả định"]
+    ],
+    "checks": [
+      ["Số dòng kho = dữ liệu gốc","2.595.732","2.595.732"],["Doanh thu kho = dữ liệu gốc","8.057.463,08","8.057.463,08"],["Khoá ngoại bị thiếu","0","0"],
+      ["Dim_Date: khoá chính lỗi","0","0"],["Dim_TimeSlot: khoá chính lỗi","0","0"],["Dim_SKU: khoá chính lỗi","0","0"],["Dim_Seller: khoá chính lỗi","0","0"],
+      ["Dim_Channel: khoá chính lỗi","0","0"],["Dim_PromoMechanism: khoá chính lỗi","0","0"],["Dim_CostSource: khoá chính lỗi","0","0"],
+      ["Dim_Campaign: khoá chính lỗi","0","0"],["Dim_Store: khoá chính lỗi","0","0"],["Dim_Customer: khoá chính lỗi","0","0"],
+      ["Fact_Order_Line: trùng khoá","0","0"],["Fact_Touchpoint: trùng grain","0","0"],["Fact_Promotion_Cost: trùng grain","0","0"],
+      ["Tổng chi phí KM khớp nguồn","1.448.522,19","1.448.522,19"],["Chiến dịch gán sai dòng coupon","0","0"]
+    ]
+  }
+}

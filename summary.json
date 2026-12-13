@@ -1,0 +1,14 @@
+{
+  "source": "Kho V4.2, người bán mục tiêu (dashboard Đồ án Trang 2, 6; báo cáo Đồ án Bảng 5.11).",
+  "decomposition": {"remaining":90.8,"pull_forward":2.8,"cannibal":6.5},
+  "post_coverage": "55.087 / 152.827 đợt = 36,05%",
+  "baseline": {"coverage_target":"76,55%","threshold":"80%","mae":"1,145","wape":"41,70%"},
+  "sensitivity": [
+    {"case":"Gốc: giá vốn 65%, ≥ 3 tuần đo","n":"1.509","total":"−104.819,14"},
+    {"case":"Giá vốn 55%","n":"2.157","total":"−50.872,01"},
+    {"case":"Giá vốn 75%","n":"961","total":"−158.759,38"},
+    {"case":"QC phân bổ theo tỷ lệ doanh thu","n":"1.561","total":"−104.819,14"},
+    {"case":"Ngưỡng ≥ 8 tuần đo","n":"486","total":"−104.819,14"}
+  ],
+  "looker_url": "https://datastudio.google.com/reporting/6d8b17c7-45a8-4559-9ca6-1f621ad731f9"
+}
