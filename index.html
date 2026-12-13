@@ -12,7 +12,6 @@ header{background:#222;color:#fff;padding:18px 24px 0}
 h1{margin:0;font-size:24px}
 .sub{margin:4px 0 12px;color:#D0D0D0;font-size:14px}.sub a{color:#F6A15B}
 nav{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
-nav .grp{color:#9A9A9A;font-size:11px;padding:0 8px 14px 4px;text-transform:none}
 nav button{min-height:44px;padding:0 13px;border:0;border-radius:6px 6px 0 0;background:transparent;color:#D0D0D0;font-size:13.5px;cursor:pointer}
 nav button.on{background:#F2F2F2;color:#E8461E;font-weight:700}
 nav button:focus-visible,.btn:focus-visible{outline:3px solid #F6A15B;outline-offset:2px}
@@ -26,6 +25,17 @@ h2{margin:0 0 4px;font-size:22px}
 .row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
 .row>.card{flex:1 1 420px}
 h3{margin:0 0 10px;font-size:16px}
+.sku-analysis{margin-bottom:16px}
+.sku-analysis>.card{margin-top:12px}
+.sku-analysis h4{margin:0 0 10px;font-size:15px}
+.sku-controls{display:flex;flex-wrap:wrap;gap:10px 14px;margin:12px 0}
+.sku-controls label{flex:0 1 240px}
+.sku-controls input,.sku-controls select{width:100%}
+.sku-pages{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sku-pages button{min-height:36px;padding:0 10px;border:1px solid #BDBDBD;border-radius:6px;background:#fff;color:#222}
+.sku-pages button:enabled{cursor:pointer}
+.sku-pages button:disabled{color:#666;background:#F2F2F2}
+.sku-pages .note{margin:0}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th{background:#222;color:#fff;text-align:left;padding:9px 10px;font-weight:600}
@@ -38,7 +48,7 @@ tr.pick td{background:#FDEBE4}
 .warn{background:#FFF2CC;border:1px solid #E8C860;border-radius:6px;padding:10px 14px;font-size:13px;color:#5C4400;margin-bottom:16px}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
-input[type=number],select{height:44px;padding:0 10px;border:1px solid #BDBDBD;border-radius:6px;font-size:16px}
+input[type=number],input[type=search],select{height:44px;padding:0 10px;border:1px solid #BDBDBD;border-radius:6px;font-size:16px}
 fieldset{grid-column:1/-1;border:1px solid #E3E3E3;border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
 fieldset label{flex-direction:row;align-items:center;font-weight:400}
 legend{font-size:13px;font-weight:600;padding:0 6px}
@@ -58,11 +68,11 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 <body>
 <header><div class="wrap">
   <h1>Hệ hỗ trợ quyết định Flash Sale</h1>
-  <p class="sub">Phân bổ quảng cáo – khuyến mãi cho người bán · Thực tập MIS · Dữ liệu nền: <a id="lk" href="#" target="_blank" rel="noopener">dashboard Đồ án (Looker Studio)</a></p>
+  <p class="sub">Phân bổ quảng cáo – khuyến mãi cho người bán · Thực tập MIS · <a id="lk" href="https://datastudio.google.com/reporting/6d8b17c7-45a8-4559-9ca6-1f621ad731f9" target="_blank" rel="noopener">Dashboard đồ án (Looker Studio)</a></p>
   <nav id="nav"></nav>
 </div></header>
 <main>
-  <div class="warn" id="src">Đang tải dữ liệu…</div>
+  <div class="warn" id="src" role="status">Đang tải dữ liệu…</div>
 
   <section id="s0">
     <h2>Tổng quan doanh thu</h2>
@@ -72,10 +82,33 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
       <div class="card" style="flex:2 1 520px"><h3>Doanh thu trung bình mỗi SKU theo loại quảng cáo × loại khuyến mãi (USD/SKU)</h3><div class="tbl"><table id="o-cross"></table></div></div>
       <div class="card" style="flex:1 1 300px"><h3>Doanh thu theo loại chiến dịch phiếu giảm giá (USD)</h3><div id="o-camp" class="hb"></div><p class="note">Chỉ tính doanh thu gán được vào chiến dịch phiếu giảm giá, phần rất nhỏ so với tổng 2,7 triệu USD.</p></div>
     </div>
-    <div class="row">
-      <div class="card"><h3>SKU bán chạy</h3><div class="tbl"><table id="o-sku"></table></div><p class="note" id="o-skun"></p></div>
-      <div class="card"><h3>SKU có quảng cáo nhưng chưa ghi nhận lượt mua (BR03)</h3><div class="tbl"><table id="o-br03"></table></div><p class="note" id="o-br03n"></p></div>
+    <div class="sku-analysis">
+      <h3>Phân tích theo SKU</h3>
+      <div class="sku-controls">
+        <label>Mã SKU<input type="search" id="overview-sku" inputmode="numeric" placeholder="Ví dụ: 874972"></label>
+      </div>
+      <div class="card">
+        <h4 id="o-sku-title">SKU bán chạy</h4>
+        <div class="tbl"><table id="o-sku" aria-labelledby="o-sku-title"></table></div>
+        <p class="note" id="o-skun" role="status"></p>
+        <p class="note"><a href="https://datastudio.google.com/reporting/6d8b17c7-45a8-4559-9ca6-1f621ad731f9/page/p_8kzi97ab9d" target="_blank" rel="noopener">Xem đầy đủ SKU và bộ lọc thời gian trên Looker Studio</a></p>
+      </div>
+      <div class="card">
+        <h4 id="o-profit-title">Lợi nhuận đóng góp theo SKU</h4>
+        <div class="sku-controls">
+          <label>Mức giảm<select id="overview-depth"><option value="">Tất cả mức giảm</option></select></label>
+        </div>
+        <div class="tbl"><table id="o-profit" aria-labelledby="o-profit-title"></table></div>
+        <div class="sku-pages">
+          <button type="button" id="o-prev" aria-controls="o-profit" disabled>Trang trước</button>
+          <button type="button" id="o-next" aria-controls="o-profit" disabled>Trang sau</button>
+          <p class="note" id="o-profit-count" role="status"></p>
+        </div>
+        <p class="note">Lợi nhuận mô phỏng dùng giá vốn bằng 65% giá tham chiếu và chi phí QC theo kịch bản đồ án. Tăng/giảm lượng bán được tính từ chênh lệch giữa lượng bán và mức nền, chia cho mức nền.</p>
+        <p class="note">“Cân nhắc thử nhỏ” áp dụng khi có ít nhất 3 tuần đo, bán cao hơn mức nền và lợi nhuận mô phỏng dương.</p>
+      </div>
     </div>
+    <div class="card"><h3>SKU có quảng cáo nhưng chưa ghi nhận lượt mua (BR03)</h3><div class="tbl"><table id="o-br03"></table></div><p class="note" id="o-br03n"></p></div>
   </section>
 
   <section id="s1">
@@ -196,14 +229,14 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 <script src="alloc.js"></script>
 <script>
 {
-const TABS=[['Dữ liệu nền'],'Tổng quan doanh thu','So với mức nền','Mức giảm giá','Chi phí khuyến mãi','Chất lượng dữ liệu',['Ra quyết định'],'Thiết lập chiến dịch','Khuyến nghị phân bổ','Mô hình và phương pháp'];
+const TABS=['Tổng quan doanh thu','So với mức nền','Mức giảm giá','Chi phí khuyến mãi','Chất lượng dữ liệu','Thiết lập chiến dịch','Khuyến nghị phân bổ','Mô hình và phương pháp'];
 const DEPTHS=['Không giảm (<5%)','5–10%','10–20%','20–30%','≥30%'];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(x,d=2)=>x==null?'—':Number(x).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const kpi=(l,v)=>`<div class="card kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div></div>`;
 let C,I,M,S,D;
-let k=0;$('nav').innerHTML=TABS.map(t=>Array.isArray(t)?`<span class="grp">${t[0]}</span>`:`<button type="button" data-i="${k++}">${t}</button>`).join('');
+$('nav').innerHTML=TABS.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
 function tab(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j===i));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));try{localStorage.setItem('dss-tab',i)}catch(e){}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(+b.dataset.i));
 const hbar=(rows,col,dig=2)=>{const mx=Math.max(...rows.map(r=>r[1]));return rows.map(r=>`<div>${esc(r[0])}</div><div class="tr"><div class="fl" style="width:${(r[1]/mx*100).toFixed(1)}%;background:${col}"></div><span class="vl">${fmt(r[1],dig)}</span></div>`).join('');};
@@ -215,10 +248,49 @@ function overview(){const o=D.overview;
   $('o-cross').innerHTML='<tr><th>Loại quảng cáo</th>'+o.promo_cols.map(c=>`<th class="n">${esc(c)}</th>`).join('')+'</tr>'+
     o.cross.map((r,i)=>`<tr><td${i===5?' style="font-weight:700"':''}>${esc(r[0])}</td>`+r.slice(1,5).map(v=>i<5?heat(v,mx):`<td class="h"><b>${fmt(v,1)}</b></td>`).join('')+`<td class="h"><b>${fmt(r[5],1)}</b></td></tr>`).join('');
   $('o-camp').innerHTML=hbar(o.campaigns,'#E8461E');
-  $('o-sku').innerHTML='<tr><th>Mã SKU</th><th>Ngành hàng</th><th class="n">Số lượng bán</th><th class="n">Doanh thu (USD)</th><th class="n">Chi phí KM người bán</th></tr>'+o.skus.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${fmt(r[2],0)}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td></tr>`).join('');
-  $('o-skun').textContent=`12 / ${fmt(o.sku_total,0)} SKU, xếp theo số lượng bán.`;
+  setupSkuAnalysis(o);
   $('o-br03').innerHTML='<tr><th>SKU</th><th class="n">Tuần ghi nhận QC</th><th class="n">Tuần QC có lượt mua</th><th class="n">Tuần mua ngoài tuần QC</th></tr>'+o.br03.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
   $('o-br03n').textContent=`9 / ${o.br03_total} SKU. Quy tắc: ít nhất 8 tuần ghi nhận QC, 0 tuần QC có lượt mua, ít nhất 4 tuần có mua ngoài tuần QC; tuần 9–101.`;
+}
+function setupSkuAnalysis(overview){
+  const pageSize=12;
+  const rankedSku=[...overview.skus].sort((a,b)=>b[2]-a[2]);
+  const rankedProfit=[...C.rows].sort((a,b)=>b.profit-a.profit);
+  let page=0;
+  const depthFilter=$('overview-depth');
+  depthFilter.insertAdjacentHTML('beforeend',DEPTHS.map(depth=>`<option>${esc(depth)}</option>`).join(''));
+
+  function render(){
+    const sku=$('overview-sku').value.trim();
+    const matchesSku=id=>String(id).includes(sku);
+    const sales=rankedSku.filter(r=>matchesSku(r[0]));
+    $('o-sku').innerHTML='<thead><tr><th>Mã SKU</th><th>Ngành hàng</th><th class="n">Số lượng bán</th><th class="n">Doanh thu (USD)</th><th class="n">Chi phí KM người bán (USD)</th></tr></thead><tbody>'+
+      (sales.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${fmt(r[2],0)}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td></tr>`).join('') ||
+        '<tr><td colspan="5">Không tìm thấy mã này trong danh sách SKU bán chạy trên Vercel.</td></tr>')+'</tbody>';
+    $('o-skun').textContent=`${fmt(sales.length,0)} kết quả trong ${fmt(rankedSku.length,0)} SKU bán chạy của bản chụp. Báo cáo gốc có ${fmt(overview.sku_total,0)} SKU.`;
+
+    const rows=rankedProfit.filter(r=>matchesSku(r.sku)&&(!depthFilter.value||r.depth===depthFilter.value));
+    const start=page*pageSize;
+    const shown=rows.slice(start,start+pageSize);
+    $('o-profit').innerHTML='<thead><tr><th>Mã SKU</th><th>Loại QC</th><th>Mức giảm</th><th>Tín hiệu đầu tư</th><th class="n">SL bán</th><th class="n">Tuần đo</th><th class="n">Giá vốn (USD)</th><th class="n">Doanh thu chênh (USD)</th><th class="n">Tăng/giảm lượng bán (%)</th><th class="n">Chi phí QC (USD)</th><th class="n">Lợi nhuận đóng góp (USD)</th></tr></thead><tbody>'+
+      (shown.map(r=>{
+        const signal=r.weeks<3?'Chưa đủ dữ liệu':r.lift_qty>0&&r.profit>0?'Cân nhắc thử nhỏ':'';
+        const sold=r.base_qty==null||r.lift_qty==null?null:r.base_qty+r.lift_qty;
+        return `<tr><td>${esc(r.sku)}</td><td>${esc(r.ad)}</td><td>${esc(r.depth)}</td><td>${signal||'—'}</td><td class="n">${fmt(sold,0)}</td><td class="n">${fmt(r.weeks,0)}</td><td class="n">${fmt(r.cogs)}</td><td class="n">${fmt(r.inc_rev)}</td><td class="n">${fmt(r.lift_pct,1)}</td><td class="n">${fmt(r.adcost)}</td><td class="n">${fmt(r.profit)}</td></tr>`;
+      }).join('')||'<tr><td colspan="11">Không có tổ hợp phù hợp với bộ lọc.</td></tr>')+'</tbody>';
+    $('o-profit-count').textContent=rows.length
+      ? `${fmt(start+1,0)}–${fmt(start+shown.length,0)} / ${fmt(rows.length,0)} tổ hợp phù hợp`
+      : '0 tổ hợp phù hợp';
+    $('o-prev').disabled=page===0;
+    $('o-next').disabled=start+pageSize>=rows.length;
+  }
+
+  const resetPage=()=>{page=0;render();};
+  $('overview-sku').addEventListener('input',resetPage);
+  depthFilter.addEventListener('change',resetPage);
+  $('o-prev').onclick=()=>{page--;render();};
+  $('o-next').onclick=()=>{page++;render();};
+  render();
 }
 function lift(){const l=D.lift;
   $('l-kpi').innerHTML=l.kpi.map(x=>kpi(x[0],x[1])).join('');
@@ -310,8 +382,8 @@ function setup(){
 }
 Promise.all(['candidates','inventory','models','summary','dashboard'].map(n=>fetch('data/'+n+'.json').then(r=>r.status===404?fetch(n+'.json'):r).then(r=>{if(!r.ok)throw new Error(n+'.json');return r.json();})))
  .then(([c,i,m,s,d])=>{C=c;I=i;M=m;S=s;D=d;
-   $('src').textContent=`Tab dữ liệu nền: số liệu chụp từ dashboard Đồ án (bản 06/12/2026). Phân bổ: ${fmt(C.rows.length,0)} phương án của ${fmt(new Set(C.rows.map(r=>r.sku)).size,0)} sản phẩm xuất từ BigQuery (notebook Thực tập, phần 8). Mô hình: Criteo Uplift, ${fmt(M.sample_rows,0)} dòng × ${(M.seeds||[]).length} lần chạy. Mọi số liệu lợi nhuận là ước lượng theo giả định.`;
-   setup();overview();lift();depth();cost();quality();models();summary();run();})
+   setup();overview();lift();depth();cost();quality();models();summary();run();
+   $('src').hidden=true;})
   .catch(e=>{$('src').textContent='Không đọc được dữ liệu: '+e.message;});
 $('run').onclick=()=>{run();tab(6);};
 $('q').oninput=draw;$('csv').onclick=csv;
