@@ -27,8 +27,9 @@ h2{margin:0 0 4px;font-size:22px}
 h3{margin:0 0 10px;font-size:16px}
 .sku-analysis{margin-bottom:16px}
 .sku-analysis>.card{margin-top:12px}
-.sku-analysis h4{margin:0 0 10px;font-size:15px}
+.card h4{margin:0 0 10px;font-size:15px}
 .sku-controls{display:flex;flex-wrap:wrap;gap:10px 14px;margin:12px 0}
+.sku-controls-pair{display:grid;grid-template-columns:repeat(2,minmax(0,240px))}
 .sku-controls label{flex:0 1 240px}
 .sku-controls input,.sku-controls select{width:100%}
 .sku-pages{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -84,19 +85,20 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
     </div>
     <div class="sku-analysis">
       <h3>Phân tích theo SKU</h3>
-      <div class="sku-controls">
-        <label>Mã SKU<input type="search" id="overview-sku" inputmode="numeric" placeholder="Ví dụ: 874972"></label>
-      </div>
       <div class="card">
         <h4 id="o-sku-title">SKU bán chạy</h4>
+        <div class="sku-controls">
+          <label>Tìm trong SKU bán chạy<input type="search" id="overview-sales-sku" inputmode="numeric" placeholder="Ví dụ: 951590"></label>
+        </div>
         <div class="tbl"><table id="o-sku" aria-labelledby="o-sku-title"></table></div>
         <p class="note" id="o-skun" role="status"></p>
         <p class="note"><a href="https://datastudio.google.com/reporting/6d8b17c7-45a8-4559-9ca6-1f621ad731f9/page/p_8kzi97ab9d" target="_blank" rel="noopener">Xem đầy đủ SKU và bộ lọc thời gian trên Looker Studio</a></p>
       </div>
       <div class="card">
         <h4 id="o-profit-title">Lợi nhuận đóng góp theo SKU</h4>
-        <div class="sku-controls">
+        <div class="sku-controls sku-controls-pair">
           <label>Mức giảm<select id="overview-depth"><option value="">Tất cả mức giảm</option></select></label>
+          <label>Mã SKU<input type="search" id="overview-sku" inputmode="numeric" placeholder="Ví dụ: 874972"></label>
         </div>
         <div class="tbl"><table id="o-profit" aria-labelledby="o-profit-title"></table></div>
         <div class="sku-pages">
@@ -109,14 +111,6 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
       </div>
     </div>
     <div class="card"><h3>SKU có quảng cáo nhưng chưa ghi nhận lượt mua (BR03)</h3><div class="tbl"><table id="o-br03"></table></div><p class="note" id="o-br03n"></p></div>
-  </section>
-
-  <section id="s1">
-    <h2>So với mức nền</h2>
-    <p class="lead">Lượng bán thay đổi thế nào so với tuần bình thường không có quảng cáo hoặc khuyến mãi (mức nền). So sánh mô tả, hồi cứu.</p>
-    <div class="grid" id="l-kpi"></div>
-    <div class="card"><h3>% lượng bán chênh so với mức nền — loại quảng cáo (hàng) × mức giảm giá (cột)</h3><div class="tbl"><table id="l-heat"></table></div>
-      <p class="note">Ô đậm hơn là mức chênh cao hơn. Phần phân rã (mua sớm, ăn doanh số SKU khác) ở tab “Mô hình và phương pháp”.</p></div>
   </section>
 
   <section id="s2">
@@ -141,13 +135,6 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
       <div class="card"><h3>Chi phí theo loại chiến dịch (USD)</h3><div class="tbl"><table id="c-camp"></table></div></div>
     </div>
     <div class="card"><h3>Chi phí theo ngành hàng (USD)</h3><div id="c-ind" class="hb"></div><p class="note" id="c-indn"></p></div>
-  </section>
-
-  <section id="s4">
-    <h2>Chất lượng dữ liệu</h2>
-    <p class="lead">Kiểm tra dữ liệu trước khi đọc số liệu ở các tab khác hoặc chạy phân bổ.</p>
-    <div class="card" style="margin-bottom:16px"><h3>Kết luận chất lượng dữ liệu</h3><div class="tbl"><table id="q-sum"></table></div></div>
-    <div class="card"><h3>18 phép kiểm đối soát nguồn và kho (lần nạp V4.2)</h3><div class="tbl"><table id="q-chk"></table></div></div>
   </section>
 
   <section id="s5">
@@ -198,10 +185,25 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
       <p class="note">Thuật toán: xếp mọi phương án đạt điều kiện theo π giảm dần; lần lượt từng sản phẩm, chọn phương án π cao nhất còn vừa ngân sách quảng cáo (nếu phương án tốt nhất vượt ngân sách thì quay về phương án rẻ hơn của cùng sản phẩm), đến khi hết suất. Notebook Thực tập kiểm tra lại bằng lời giải chính xác (quy hoạch nguyên): khoảng cách 0% ở cả ba thiết lập thử.</p></div>
   </section>
 
+  <section id="s4">
+    <h2>Chất lượng dữ liệu</h2>
+    <p class="lead">Kiểm tra dữ liệu trước khi đọc số liệu ở các tab khác hoặc chạy phân bổ.</p>
+    <div class="card" style="margin-bottom:16px"><h3>Kết luận chất lượng dữ liệu</h3><div class="tbl"><table id="q-sum"></table></div></div>
+    <div class="card"><h3>18 phép kiểm đối soát nguồn và kho (lần nạp V4.2)</h3><div class="tbl"><table id="q-chk"></table></div></div>
+  </section>
+
   <section id="s7">
     <h2>Mô hình và phương pháp</h2>
-    <p class="lead">So sánh bốn phương pháp xếp hạng khách trên Criteo Uplift; hệ số κ và Q(k); phân rã phần tăng và độ nhạy; phương pháp và giới hạn.</p>
-    <h3>1. So sánh mô hình (Criteo Uplift, có nhóm đối chứng ngẫu nhiên)</h3>
+    <p class="lead">So sánh kết quả bán hàng với mức nền, đánh giá mô hình xếp hạng khách và giải thích các giả định dùng khi phân bổ.</p>
+    <h3>1. So với mức nền</h3>
+    <p class="lead">So sánh lượng bán và doanh thu ghi nhận với mức ước tính trong các tuần không có quảng cáo hoặc khuyến mãi.</p>
+    <div class="grid" id="l-kpi"></div>
+    <div class="card" style="margin-bottom:16px">
+      <h4 id="l-heat-title">% lượng bán chênh so với mức nền theo loại quảng cáo và mức giảm giá</h4>
+      <div class="tbl"><table id="l-heat" aria-labelledby="l-heat-title"></table></div>
+      <p class="note">Ô đậm hơn thể hiện mức chênh lệch cao hơn. Xem phần phân rã bên dưới để hiểu phần tăng còn lại sau khi ước tính mua sớm và dịch chuyển doanh số giữa SKU.</p>
+    </div>
+    <h3>2. So sánh mô hình (Criteo Uplift, có nhóm đối chứng ngẫu nhiên)</h3>
     <div class="grid" id="m-kpi"></div>
     <div class="row">
       <div class="card"><h3>Đường Qini trung bình trên tập kiểm tra</h3><div id="qini"></div></div>
@@ -211,13 +213,13 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
       <div class="card"><h3>Q(k): tỷ lệ tác động giữ lại khi chỉ nhắm k% khách</h3><div class="tbl"><table id="m-qk"></table></div><p class="note">Dùng trong công thức π ở tab Thiết lập chiến dịch. Chọn ngẫu nhiên: Q(k) ≈ k.</p></div>
       <div class="card"><h3>Hệ số hiệu chỉnh chọn lọc κ</h3><div class="tbl"><table id="m-kap"></table></div><p class="note">So sánh người được và không được hiển thị quảng cáo phóng đại tác động thật khoảng 1 / κ lần.</p></div>
     </div>
-    <h3>2. Phân rã phần tăng và độ nhạy (kho V4.2, người bán mục tiêu)</h3>
+    <h3>3. Phân rã phần tăng và độ nhạy (kho V4.2, người bán mục tiêu)</h3>
     <div class="row">
       <div class="card"><h3>Thành phần của phần lượng bán tăng thêm</h3><div id="dec"></div></div>
       <div class="card"><h3>Độ nhạy theo giả định (22.403 tổ hợp)</h3><div class="tbl"><table id="sens"></table></div>
         <p class="note">Số tổ hợp đạt điều kiện “≥ 3 tuần đo, bán cao hơn nền, LN đóng góp dương”. Kết quả nhạy nhất với tỷ lệ giá vốn.</p></div>
     </div>
-    <h3>3. Phương pháp và giới hạn</h3>
+    <h3>4. Phương pháp và giới hạn</h3>
     <div class="grid">
       <div class="card"><h3>Dữ liệu</h3><p class="note">Bốn phương pháp được đánh giá trên Criteo Uplift (13,98 triệu dòng; mẫu phân tầng 2,5 triệu dòng, 5 lần chạy) vì tập này có nhóm đối chứng ngẫu nhiên. Ứng viên phân bổ lấy từ kho V4.2 của Đồ án (22.403 phương án).</p></div>
       <div class="card"><h3>Độ tin cậy của mức nền</h3><p class="note" id="base"></p></div>
@@ -229,16 +231,32 @@ ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 <script src="alloc.js"></script>
 <script>
 {
-const TABS=['Tổng quan doanh thu','So với mức nền','Mức giảm giá','Chi phí khuyến mãi','Chất lượng dữ liệu','Thiết lập chiến dịch','Khuyến nghị phân bổ','Mô hình và phương pháp'];
 const DEPTHS=['Không giảm (<5%)','5–10%','10–20%','20–30%','≥30%'];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(x,d=2)=>x==null?'—':Number(x).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const kpi=(l,v)=>`<div class="card kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div></div>`;
 let C,I,M,S,D;
-$('nav').innerHTML=TABS.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
-function tab(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j===i));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));try{localStorage.setItem('dss-tab',i)}catch(e){}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(+b.dataset.i));
+const panels=[...document.querySelectorAll('main > section')];
+const tabButtons=panels.map(panel=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=panel.querySelector('h2').textContent;
+  button.setAttribute('aria-controls',panel.id);
+  button.onclick=()=>tab(panel.id);
+  $('nav').append(button);
+  return button;
+});
+function tab(id){
+  panels.forEach(panel=>panel.classList.toggle('on',panel.id===id));
+  tabButtons.forEach(button=>{
+    const active=button.getAttribute('aria-controls')===id;
+    button.classList.toggle('on',active);
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  try{localStorage.setItem('dss-tab',id)}catch(e){}
+}
 const hbar=(rows,col,dig=2)=>{const mx=Math.max(...rows.map(r=>r[1]));return rows.map(r=>`<div>${esc(r[0])}</div><div class="tr"><div class="fl" style="width:${(r[1]/mx*100).toFixed(1)}%;background:${col}"></div><span class="vl">${fmt(r[1],dig)}</span></div>`).join('');};
 const heat=(v,mx)=>{if(v==null)return '<td class="h">—</td>';const a=Math.min(1,v/mx);return `<td class="h" style="background:rgba(232,70,30,${(0.08+a*0.85).toFixed(2)});color:${a>0.55?'#fff':'#222'}">${fmt(v,1)}</td>`;};
 
@@ -257,19 +275,23 @@ function setupSkuAnalysis(overview){
   const rankedSku=[...overview.skus].sort((a,b)=>b[2]-a[2]);
   const rankedProfit=[...C.rows].sort((a,b)=>b.profit-a.profit);
   let page=0;
+  const salesFilter=$('overview-sales-sku');
+  const profitSkuFilter=$('overview-sku');
   const depthFilter=$('overview-depth');
   depthFilter.insertAdjacentHTML('beforeend',DEPTHS.map(depth=>`<option>${esc(depth)}</option>`).join(''));
 
-  function render(){
-    const sku=$('overview-sku').value.trim();
-    const matchesSku=id=>String(id).includes(sku);
-    const sales=rankedSku.filter(r=>matchesSku(r[0]));
+  function renderSales(){
+    const sku=salesFilter.value.trim();
+    const sales=rankedSku.filter(r=>String(r[0]).includes(sku));
     $('o-sku').innerHTML='<thead><tr><th>Mã SKU</th><th>Ngành hàng</th><th class="n">Số lượng bán</th><th class="n">Doanh thu (USD)</th><th class="n">Chi phí KM người bán (USD)</th></tr></thead><tbody>'+
       (sales.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${fmt(r[2],0)}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td></tr>`).join('') ||
         '<tr><td colspan="5">Không tìm thấy mã này trong danh sách SKU bán chạy trên Vercel.</td></tr>')+'</tbody>';
     $('o-skun').textContent=`${fmt(sales.length,0)} kết quả trong ${fmt(rankedSku.length,0)} SKU bán chạy của bản chụp. Báo cáo gốc có ${fmt(overview.sku_total,0)} SKU.`;
+  }
 
-    const rows=rankedProfit.filter(r=>matchesSku(r.sku)&&(!depthFilter.value||r.depth===depthFilter.value));
+  function renderProfit(){
+    const sku=profitSkuFilter.value.trim();
+    const rows=rankedProfit.filter(r=>String(r.sku).includes(sku)&&(!depthFilter.value||r.depth===depthFilter.value));
     const start=page*pageSize;
     const shown=rows.slice(start,start+pageSize);
     $('o-profit').innerHTML='<thead><tr><th>Mã SKU</th><th>Loại QC</th><th>Mức giảm</th><th>Tín hiệu đầu tư</th><th class="n">SL bán</th><th class="n">Tuần đo</th><th class="n">Giá vốn (USD)</th><th class="n">Doanh thu chênh (USD)</th><th class="n">Tăng/giảm lượng bán (%)</th><th class="n">Chi phí QC (USD)</th><th class="n">Lợi nhuận đóng góp (USD)</th></tr></thead><tbody>'+
@@ -285,12 +307,14 @@ function setupSkuAnalysis(overview){
     $('o-next').disabled=start+pageSize>=rows.length;
   }
 
-  const resetPage=()=>{page=0;render();};
-  $('overview-sku').addEventListener('input',resetPage);
+  const resetPage=()=>{page=0;renderProfit();};
+  salesFilter.addEventListener('input',renderSales);
+  profitSkuFilter.addEventListener('input',resetPage);
   depthFilter.addEventListener('change',resetPage);
-  $('o-prev').onclick=()=>{page--;render();};
-  $('o-next').onclick=()=>{page++;render();};
-  render();
+  $('o-prev').onclick=()=>{page--;renderProfit();};
+  $('o-next').onclick=()=>{page++;renderProfit();};
+  renderSales();
+  renderProfit();
 }
 function lift(){const l=D.lift;
   $('l-kpi').innerHTML=l.kpi.map(x=>kpi(x[0],x[1])).join('');
@@ -385,10 +409,12 @@ Promise.all(['candidates','inventory','models','summary','dashboard'].map(n=>fet
    setup();overview();lift();depth();cost();quality();models();summary();run();
    $('src').hidden=true;})
   .catch(e=>{$('src').textContent='Không đọc được dữ liệu: '+e.message;});
-$('run').onclick=()=>{run();tab(6);};
+$('run').onclick=()=>{run();tab('s6');};
 $('q').oninput=draw;$('csv').onclick=csv;
-let start=0;try{start=+(localStorage.getItem('dss-tab')||0)}catch(e){}
-tab(start>=0&&start<8?start:0);
+let start;try{start=localStorage.getItem('dss-tab')}catch(e){}
+// Older versions stored the original tab index. The baseline tab moved into s7.
+if(/^[0-7]$/.test(start))start=start==='1'?'s7':`s${start}`;
+tab(panels.some(panel=>panel.id===start)?start:'s0');
 }
 </script>
 </body>
